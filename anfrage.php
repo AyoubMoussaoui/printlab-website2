@@ -5,9 +5,10 @@
    the review form (bewertungen.html, js/bewertungen.js, form=bewertung) and
    e-mails them to the shop with the uploaded files attached, plus a short
    confirmation to the customer. Answers with JSON: { "ok": true|false }.
-   Compatible with PHP 7.4+. No database. The only thing stored is a
-   one-way hash of the sender's IP with timestamps (abuse limit), deleted
-   after a day.
+   Compatible with PHP 7.4+. No database. Mail goes out through the info@
+   mailbox (SMTP login, inc/mailer.php). Stored: a one-way hash of the
+   sender's IP with timestamps (abuse limit), deleted after a day, and the
+   copy of a request that could not be sent (kept 30 days, then deleted).
    ========================================================================== */
 
 declare(strict_types=1);
@@ -39,6 +40,8 @@ const QUOTE_PRODUCTS  = ['T-Shirts', 'Hoodies / Sweatshirts', 'Caps / Mützen', 
 const QUOTE_POSITIONS = ['Vorne', 'Hinten', 'Vorne und hinten', 'Noch unklar'];
 const MIN_SECONDS   = 3;  // faster than this is a bot
 const RATE_LIMIT    = 5;  // submissions per IP and hour
+
+require_once __DIR__ . '/inc/mailer.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -134,37 +137,32 @@ function rows_to_text(array $rows): string
     return implode("\n", $out);
 }
 
-/** Sends a UTF-8 text mail, as multipart/mixed when there are attachments. */
+/**
+ * Sends a UTF-8 text mail, as multipart/mixed when there are attachments,
+ * through the info@ mailbox (SMTP login, see inc/mailer.php). Returns false
+ * when the mail server did not accept it, so the caller can tell the visitor.
+ * Every mail to the shop is copied to the server first and the copy is
+ * removed once the mail server has accepted the mail, so a request that
+ * cannot be sent is still kept (see inc/mailer.php).
+ */
 function send_mail(string $to, string $subject, string $text, array $headers, array $attachments = []): bool
 {
-    $headers[] = 'MIME-Version: 1.0';
-    $headers[] = 'Auto-Submitted: auto-generated';
-    $headers[] = 'X-Auto-Response-Suppress: All';
+    $toShop = ($to === SHOP_EMAIL);
+    $backup = $toShop ? backup_request($subject, $text, $attachments) : '';
 
-    if (!$attachments) {
-        $headers[] = 'Content-Type: text/plain; charset=UTF-8';
-        $headers[] = 'Content-Transfer-Encoding: base64';
-        $body = chunk_split(base64_encode($text));
-    } else {
-        $boundary = 'pl-' . bin2hex(random_bytes(12));
-        $headers[] = 'Content-Type: multipart/mixed; boundary="' . $boundary . '"';
-        $body = '--' . $boundary . "\r\n"
-            . "Content-Type: text/plain; charset=UTF-8\r\n"
-            . "Content-Transfer-Encoding: base64\r\n\r\n"
-            . chunk_split(base64_encode($text));
-        foreach ($attachments as $file) {
-            $mime = function_exists('mime_content_type') ? (mime_content_type($file['path']) ?: 'application/octet-stream') : 'application/octet-stream';
-            $ascii = preg_replace('/[^\x20-\x7E]/', '_', $file['name']);
-            $body .= '--' . $boundary . "\r\n"
-                . 'Content-Type: ' . $mime . '; name="' . $ascii . '"' . "\r\n"
-                . "Content-Transfer-Encoding: base64\r\n"
-                . 'Content-Disposition: attachment; filename="' . $ascii . '"; filename*=UTF-8\'\'' . rawurlencode($file['name']) . "\r\n\r\n"
-                . chunk_split(base64_encode((string) file_get_contents($file['path'])));
-        }
-        $body .= '--' . $boundary . "--\r\n";
+    $cfg = mail_config();
+    if ($cfg === null) {
+        mail_log_error('mail-config.php missing or incomplete: ' . ($toShop ? 'request not sent, backup ' . ($backup ?: 'FAILED') : 'confirmation not sent'));
+        return false;
     }
-
-    return mail($to, enc_header($subject), $body, implode("\r\n", $headers), '-f' . SHOP_EMAIL);
+    try {
+        smtp_deliver($cfg, SHOP_EMAIL, $to, build_message($to, $subject, $text, $headers, $attachments));
+        remove_backup($backup); // delivered: the mailbox has it, nothing stays on the server
+        return true;
+    } catch (Throwable $e) {
+        mail_log_error($e->getMessage() . ' | ' . ($toShop ? 'request not sent, backup ' . ($backup ?: 'FAILED') : 'confirmation not sent'));
+        return false;
+    }
 }
 
 /**
