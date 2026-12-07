@@ -61,11 +61,19 @@ A live design configurator (upload a logo, see it on a T-shirt or hoodie, send t
 The form posts to `anfrage.php` on the netcup server (`CONFIG.formEndpoint` in `js/main.js`). The script:
 
 - checks the fields again (name, e-mail, product, quantity, Abholung/Versand, optional position, Wunschtermin and PLZ),
-- e-mails the request to `info@printlab-trier.de` with up to 3 uploaded files attached (PNG, JPG, PDF, SVG, AI, EPS, PSD, TIF, WebP, HEIC; max. 15 MB together). "Reply-To" is the customer, so replying in the mail app answers them directly,
+- e-mails the request to `info@printlab-trier.de` (sent through the info@ mailbox, see "E-mail sending" below) with up to 3 uploaded files attached (PNG, JPG, PDF, SVG, AI, EPS, PSD, TIF, WebP, HEIC; max. 15 MB together). "Reply-To" is the customer, so replying in the mail app answers them directly,
 - sends the customer a short confirmation (fixed text plus product, quantity, date and delivery; their free text is never echoed back),
 - filters bots with a hidden honeypot field and a time check (submissions faster than 3 seconds are ignored), and limits each IP to 5 sent requests per hour (only a one-way hash of the IP is kept, for at most a day).
 
-The form has two steps: **1. Dein Projekt** (product cards, quantity, Abholung/Versand with optional PLZ, optional print position, colour and Wunschtermin folded away) and **2. Kontakt & Datei** (name, e-mail, optional phone, optional upload, optional message), with a progress bar and a summary of step 1. Step 1 is checked before step 2 opens; Enter in step 1 means "Weiter". Uploading is optional; a note tells visitors without a design that PRINT LAB creates proposals. If sending fails (server or mail problem), the visitor gets the previous fallback: the request opens pre-filled in their e-mail app or WhatsApp, plus a copy button.
+The form has two steps: **1. Dein Projekt** (product cards, quantity, Abholung/Versand with optional PLZ, optional print position, colour and Wunschtermin folded away) and **2. Kontakt & Datei** (name, e-mail, optional phone, optional upload, optional message), with a progress bar and a summary of step 1. Step 1 is checked before step 2 opens; Enter in step 1 means "Weiter". Uploading is optional; a note tells visitors without a design that PRINT LAB creates proposals. If sending fails (server or mail problem), the visitor gets the fallback: the request opens pre-filled in their e-mail app or WhatsApp, plus a copy button.
+
+## E-mail sending (SMTP, `inc/mailer.php`)
+
+All mails (quote, claim, review, confirmations) go out through the info@ mailbox with a login (SMTP), the same way Outlook sends. PHP's own `mail()` is not used any more: it only hands the message to the server, which can drop it without any error (that is how requests were lost in Dec 2026 while the form said "sent"). Now the mail server confirms every mail; if it does not, `anfrage.php` answers with an error and the visitor gets the e-mail/WhatsApp fallback.
+
+**Mailbox login** (not in Git): create `mail-config.php` in the `printlab-data` folder next to the web folder (the same folder as `live.json`; template: `inc/mail-config.example.php`) with host, port (465 `ssl` or 587 `tls`), user and password of the info@ mailbox. A deployment does not touch that folder. Without the file, sending fails on purpose and the visitor sees the fallback.
+
+**Safety net:** before sending, each request (text and files) is copied to `printlab-data/requests/`. The copy is deleted as soon as the mail server accepted the mail; a request that could not be sent stays there for 30 days. Every failed delivery adds a line (server answer, no password) to `printlab-data/mail-errors.log`, so a problem can be diagnosed without server logs.
 
 ## Claim form (Reklamation)
 
@@ -100,7 +108,7 @@ Storage (`inc/reviews.php`): the folder `printlab-data` next to the web folder (
 
 `reviews.json` in the repository is only the starting list: the first time the server reads reviews, it copies it into `live.json`. Later changes to `reviews.json` have no effect on the live site.
 
-PHP 7.4 or newer is enough; in Plesk (PHP-Einstellungen) choose the newest 8.x version. Uploads need `upload_max_filesize` ≥ 25M and `post_max_size` ≥ 26M (netcup's defaults are higher). If the e-mail settings ever change, update `SHOP_EMAIL` at the top of `anfrage.php` and the privacy policy.
+PHP 7.4 or newer is enough; in Plesk (PHP-Einstellungen) choose the newest 8.x version. Uploads need `upload_max_filesize` ≥ 25M and `post_max_size` ≥ 26M (netcup's defaults are higher). If the e-mail settings ever change, update `SHOP_EMAIL` at the top of `anfrage.php`, the login in `printlab-data/mail-config.php` and the privacy policy.
 
 ## Checks
 

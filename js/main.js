@@ -19,13 +19,11 @@
     instagram: 'https://instagram.com/printlab_trier',
 
     /* The form posts to anfrage.php on our own server, which e-mails the
-       request (with uploaded files) to CONFIG.email and sends the customer a
-       confirmation. If that fails, the visitor can still send the prepared
-       request by e-mail or WhatsApp. Set to '' to only offer that choice.
-       TEMPORARILY '' (Dec 2026): the server reported success but its e-mails
-       were never delivered, so requests were lost. Set back to 'anfrage.php'
-       once server-side sending is fixed and tested. */
-    formEndpoint: '',
+       request (with uploaded files) to CONFIG.email through the info@ mailbox
+       and sends the customer a confirmation. If that fails, the visitor can
+       still send the prepared request by e-mail or WhatsApp. Set to '' to only
+       offer that choice. */
+    formEndpoint: 'anfrage.php',
     maxFiles: 3,
     maxTotalBytes: 15 * 1024 * 1024,
     fileTypes: ['png', 'jpg', 'jpeg', 'pdf', 'svg', 'ai', 'eps', 'psd', 'tif', 'tiff', 'webp', 'heic']
