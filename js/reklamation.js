@@ -49,7 +49,8 @@
       required: 'Bitte fülle dieses Feld aus.', email: 'Bitte gib eine gültige E-Mail-Adresse ein.',
       photoRequired: 'Bitte füge mindestens ein Foto hinzu.', photoType: '„{name}“ ist kein Foto. Erlaubt sind JPG, PNG, WEBP oder HEIC.',
       photoCount: 'Hier sind höchstens {max} Fotos möglich.', photoSize: 'Die Fotos sind zusammen zu groß (max. 25 MB).',
-      removePhoto: 'Foto {name} entfernen', preparing: 'Fotos werden vorbereitet …', sending: 'Wird gesendet …',
+      removePhoto: 'Foto {name} entfernen', preparing: 'Fotos werden vorbereitet …', sending: 'Bitte einen Moment Geduld …',
+      sendingHint: 'Deine Reklamation und die Fotos werden sicher übertragen. Bitte schließe die Seite nicht.',
       rate: 'Zu viele Anfragen in kurzer Zeit. Bitte versuche es in einer Stunde erneut oder schreib uns per WhatsApp.',
       failed: 'Das Senden hat leider nicht geklappt. Schick uns deine Reklamation bitte per E-Mail oder WhatsApp, die Fotos kannst du dort direkt anhängen.',
       viaEmail: 'Per E-Mail senden', viaWhatsApp: 'Per WhatsApp senden',
@@ -59,7 +60,8 @@
       required: 'Please fill in this field.', email: 'Please enter a valid email address.',
       photoRequired: 'Please add at least one photo.', photoType: '“{name}” is not a photo. Allowed are JPG, PNG, WEBP or HEIC.',
       photoCount: 'At most {max} photos are possible here.', photoSize: 'The photos are too large together (max. 25 MB).',
-      removePhoto: 'Remove photo {name}', preparing: 'Preparing photos …', sending: 'Sending …',
+      removePhoto: 'Remove photo {name}', preparing: 'Preparing photos …', sending: 'Please wait a moment …',
+      sendingHint: 'Your claim and the photos are being sent securely. Please do not close this page.',
       rate: 'Too many requests in a short time. Please try again in an hour or message us on WhatsApp.',
       failed: 'Unfortunately sending did not work. Please send us your claim by email or WhatsApp, you can attach the photos there directly.',
       viaEmail: 'Send by email', viaWhatsApp: 'Send via WhatsApp',
@@ -288,10 +290,14 @@
     });
   });
 
-  function showStatus(message, type) {
+  function showStatus(message, type, hint) {
     status.textContent = message;
     status.classList.toggle('is-success', type === 'success');
     status.classList.toggle('is-error', type === 'error');
+    // Waiting state: spinner, progress bar and a hint line (see css/components.css)
+    status.classList.toggle('is-sending', type === 'sending');
+    if (type === 'sending' && hint) status.setAttribute('data-hint', hint);
+    else status.removeAttribute('data-hint');
   }
 
   // Sending failed: offer e-mail or WhatsApp with the details filled in
@@ -303,7 +309,8 @@
     ].filter((r) => r[1]).map((r) => r[0] + ': ' + r[1]).join('\n');
     const subject = t('subject') + (data.get('order') ? ' ' + data.get('order') : '') + ' (' + data.get('name') + ')';
     status.textContent = '';
-    status.classList.remove('is-error');
+    status.classList.remove('is-error', 'is-sending');
+    status.removeAttribute('data-hint');
     status.classList.add('is-success');
     const title = document.createElement('p');
     title.className = 'quote-form__fallback-title';
@@ -326,6 +333,7 @@
   }
 
   function showSuccess() {
+    showStatus(''); // the waiting display ends with the form
     form.hidden = true;
     zones.forEach((zone) => zone.items.forEach((item) => URL.revokeObjectURL(item.url)));
     success.hidden = false;
@@ -336,7 +344,7 @@
 
   async function send(data) {
     submitBtn.disabled = true;
-    showStatus(t('sending'));
+    showStatus(t('sending'), 'sending', t('sendingHint'));
     try {
       const res = await fetch(CONFIG.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       let body = {};

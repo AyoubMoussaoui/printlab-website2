@@ -170,7 +170,8 @@
       fileCount: 'Bitte höchstens 3 Dateien auswählen.',
       fileSize: 'Die Dateien sind zusammen größer als 15 MB. Schick größere Dateien gerne per E-Mail oder WhatsApp.',
       removeFile: '{name} entfernen',
-      sending: 'Wird gesendet …',
+      sending: 'Bitte einen Moment Geduld …',
+      sendingHint: 'Deine Anfrage und deine Dateien werden sicher übertragen. Bitte schließe die Seite nicht.',
       success: 'Danke! Deine Anfrage ist bei uns angekommen. Du bekommst gleich eine Bestätigung per E-Mail, und wir melden uns in der Regel innerhalb von 24 Stunden (werktags).',
       rate: 'Du hast gerade schon mehrere Anfragen gesendet. Bitte versuche es später erneut oder schreib uns per WhatsApp.',
       fallbackTitle: 'Fast geschafft! Wie möchtest du deine Anfrage senden?',
@@ -192,7 +193,8 @@
       fileCount: 'Please choose up to 3 files.',
       fileSize: 'The files are larger than 15 MB in total. Feel free to send bigger files by email or WhatsApp.',
       removeFile: 'Remove {name}',
-      sending: 'Sending …',
+      sending: 'Please wait a moment …',
+      sendingHint: 'Your request and files are being sent securely. Please do not close this page.',
       success: 'Thank you! Your request has arrived. You will get a confirmation by email shortly, and we will reply usually within 24 hours (on working days).',
       rate: 'You have already sent several requests. Please try again later or message us on WhatsApp.',
       fallbackTitle: 'Almost done! How would you like to send your request?',
@@ -765,10 +767,14 @@
     });
 
     /* ---- Status area */
-    function showStatus(message, type) {
+    function showStatus(message, type, hint) {
       status.textContent = message;
       status.classList.toggle('is-success', type === 'success');
       status.classList.toggle('is-error', type === 'error');
+      // Waiting state: spinner, progress bar and a hint line (see css/components.css)
+      status.classList.toggle('is-sending', type === 'sending');
+      if (type === 'sending' && hint) status.setAttribute('data-hint', hint);
+      else status.removeAttribute('data-hint');
     }
 
     const formatDate = (value) => (value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').reverse().join('.') : value || '');
@@ -799,7 +805,8 @@
       const waHref = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(t('waText') + '\n\n' + summary);
 
       status.textContent = '';
-      status.classList.remove('is-error');
+      status.classList.remove('is-error', 'is-sending');
+      status.removeAttribute('data-hint');
       status.classList.add('is-success');
 
       const title = document.createElement('p');
@@ -868,7 +875,7 @@
 
     async function sendToServer(data) {
       submitBtn.disabled = true;
-      showStatus(t('sending'));
+      showStatus(t('sending'), 'sending', t('sendingHint'));
       try {
         const res = await fetch(CONFIG.formEndpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         let body = {};
