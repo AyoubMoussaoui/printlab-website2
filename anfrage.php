@@ -54,6 +54,30 @@ function respond(int $status, array $body): void
     exit;
 }
 
+/**
+ * Answers the visitor now (200) and lets the script go on running, so the
+ * customer confirmation can be sent without the visitor waiting for it.
+ * Only called after the request to the shop was accepted by the mail server.
+ */
+function respond_early(array $body): void
+{
+    ignore_user_abort(true);
+    @set_time_limit(90);
+    http_response_code(200);
+    $json = json_encode($body, JSON_UNESCAPED_UNICODE);
+    if (function_exists('fastcgi_finish_request')) {
+        echo $json;
+        fastcgi_finish_request();
+        return;
+    }
+    // No PHP-FPM: close the connection by hand (length + flush)
+    header('Content-Length: ' . strlen($json));
+    header('Connection: close');
+    echo $json;
+    while (ob_get_level() > 0) @ob_end_flush();
+    flush();
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, ['ok' => false, 'error' => 'method']);
@@ -155,9 +179,12 @@ function send_mail(string $to, string $subject, string $text, array $headers, ar
         mail_log_error('mail-config.php missing or incomplete: ' . ($toShop ? 'request not sent, backup ' . ($backup ?: 'FAILED') : 'confirmation not sent'));
         return false;
     }
+    $t0 = microtime(true);
     try {
         smtp_deliver($cfg, SHOP_EMAIL, $to, build_message($to, $subject, $text, $headers, $attachments));
         remove_backup($backup); // delivered: the mailbox has it, nothing stays on the server
+        $took = microtime(true) - $t0;
+        if ($took > 8) mail_log_error(sprintf('SLOW: %s took %.1f s (delivered)', $toShop ? 'request mail' : 'confirmation mail', $took));
         return true;
     } catch (Throwable $e) {
         mail_log_error($e->getMessage() . ' | ' . ($toShop ? 'request not sent, backup ' . ($backup ?: 'FAILED') : 'confirmation not sent'));
@@ -380,12 +407,13 @@ if (field('form', 20) === 'reklamation') {
             . "Deine gesetzlichen Gewährleistungsrechte bleiben selbstverständlich unberührt.\n\n"
             . "Viele Grüße\nAyoub\n" . SHOP_NAME . "\n" . SITE_URL . "\n";
     }
+    // The claim is with the shop: answer the visitor, then send the confirmation
+    respond_early(['ok' => true]);
     send_mail($email, $confirmSubject, $confirmText, [
         'From: ' . enc_header(SHOP_NAME) . ' <' . SHOP_EMAIL . '>',
         'Reply-To: ' . SHOP_EMAIL,
     ]);
-
-    respond(200, ['ok' => true]);
+    exit;
 }
 
 /* ==========================================================================
@@ -539,9 +567,9 @@ if ($lang === 'en') {
         . "Viele Grüße\nAyoub\n" . SHOP_NAME . "\n" . SITE_URL . "\n";
 }
 
+// The request is with the shop: answer the visitor, then send the confirmation
+respond_early(['ok' => true]);
 send_mail($email, $confirmSubject, $confirmText, [
     'From: ' . enc_header(SHOP_NAME) . ' <' . SHOP_EMAIL . '>',
     'Reply-To: ' . SHOP_EMAIL,
 ]);
-
-respond(200, ['ok' => true]);
