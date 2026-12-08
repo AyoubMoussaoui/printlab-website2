@@ -42,6 +42,7 @@ const MIN_SECONDS   = 3;  // faster than this is a bot
 const RATE_LIMIT    = 5;  // submissions per IP and hour
 
 require_once __DIR__ . '/inc/mailer.php';
+require_once __DIR__ . '/inc/signature.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -169,7 +170,7 @@ function rows_to_text(array $rows): string
  * removed once the mail server has accepted the mail, so a request that
  * cannot be sent is still kept (see inc/mailer.php).
  */
-function send_mail(string $to, string $subject, string $text, array $headers, array $attachments = []): bool
+function send_mail(string $to, string $subject, string $text, array $headers, array $attachments = [], array $rich = []): bool
 {
     $toShop = ($to === SHOP_EMAIL);
     $backup = $toShop ? backup_request($subject, $text, $attachments) : '';
@@ -181,7 +182,7 @@ function send_mail(string $to, string $subject, string $text, array $headers, ar
     }
     $t0 = microtime(true);
     try {
-        $raw = build_message($to, $subject, $text, $headers, $attachments);
+        $raw = build_message($to, $subject, $text, $headers, $attachments, $rich);
         $built = microtime(true) - $t0;
         $timing = [];
         smtp_deliver($cfg, SHOP_EMAIL, $to, $raw, $timing);
@@ -419,7 +420,7 @@ if (field('form', 20) === 'reklamation') {
     send_mail($email, $confirmSubject, $confirmText, [
         'From: ' . enc_header(SHOP_NAME) . ' <' . SHOP_EMAIL . '>',
         'Reply-To: ' . SHOP_EMAIL,
-    ]);
+    ], [], confirmation_rich($confirmText, $lang));
     exit;
 }
 
@@ -579,4 +580,4 @@ respond_early(['ok' => true]);
 send_mail($email, $confirmSubject, $confirmText, [
     'From: ' . enc_header(SHOP_NAME) . ' <' . SHOP_EMAIL . '>',
     'Reply-To: ' . SHOP_EMAIL,
-]);
+], [], confirmation_rich($confirmText, $lang));
