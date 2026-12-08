@@ -168,8 +168,12 @@ function mime_header_value(string $text): string
 /**
  * Builds a complete UTF-8 message (text, or multipart/mixed with files).
  * $headers are extra "Name: value" lines (From, Reply-To, ...).
+ * $rich (optional, see inc/signature.php) adds an HTML version with inline
+ * images next to the plain text: the mail then is multipart/related
+ * (multipart/alternative(text, html) + images). Only used without
+ * attachments (customer confirmation).
  */
-function build_message(string $to, string $subject, string $text, array $headers, array $attachments): string
+function build_message(string $to, string $subject, string $text, array $headers, array $attachments, array $rich = []): string
 {
     $domain = 'printlab-trier.de';
     $headers[] = 'To: ' . $to;
@@ -180,7 +184,33 @@ function build_message(string $to, string $subject, string $text, array $headers
     $headers[] = 'Auto-Submitted: auto-generated';
     $headers[] = 'X-Auto-Response-Suppress: All';
 
-    if (!$attachments) {
+    if (!$attachments && !empty($rich['html'])) {
+        $rel = 'pl-r-' . bin2hex(random_bytes(10));
+        $alt = 'pl-a-' . bin2hex(random_bytes(10));
+        $headers[] = 'Content-Type: multipart/related; boundary="' . $rel . '"';
+        $body = '--' . $rel . "\r\n"
+            . 'Content-Type: multipart/alternative; boundary="' . $alt . '"' . "\r\n\r\n"
+            . '--' . $alt . "\r\n"
+            . "Content-Type: text/plain; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode($text))
+            . '--' . $alt . "\r\n"
+            . "Content-Type: text/html; charset=UTF-8\r\n"
+            . "Content-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode((string) $rich['html']))
+            . '--' . $alt . "--\r\n";
+        foreach ((array) ($rich['images'] ?? []) as $img) {
+            $data = is_file($img['path']) ? file_get_contents($img['path']) : false;
+            if ($data === false) continue;
+            $body .= '--' . $rel . "\r\n"
+                . 'Content-Type: ' . $img['type'] . '; name="' . $img['name'] . '"' . "\r\n"
+                . "Content-Transfer-Encoding: base64\r\n"
+                . 'Content-ID: <' . $img['cid'] . ">\r\n"
+                . 'Content-Disposition: inline; filename="' . $img['name'] . '"' . "\r\n\r\n"
+                . chunk_split(base64_encode($data));
+        }
+        $body .= '--' . $rel . "--\r\n";
+    } elseif (!$attachments) {
         $headers[] = 'Content-Type: text/plain; charset=UTF-8';
         $headers[] = 'Content-Transfer-Encoding: base64';
         $body = chunk_split(base64_encode($text));
