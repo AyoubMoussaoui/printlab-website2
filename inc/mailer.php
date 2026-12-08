@@ -93,10 +93,18 @@ function smtp_cmd($fp, string $command, array $expect, string $logAs = ''): stri
 /**
  * Hands one finished message to the mail server.
  * @param string $raw headers + blank line + body, CRLF line endings
+ * @param array|null $timing if given, receives the seconds each step took
  * @throws RuntimeException with the server's answer if anything fails
  */
-function smtp_deliver(array $cfg, string $from, string $to, string $raw): void
+function smtp_deliver(array $cfg, string $from, string $to, string $raw, ?array &$timing = null): void
 {
+    $timing = [];
+    $mark = microtime(true);
+    $lap = function (string $step) use (&$timing, &$mark): void {
+        $now = microtime(true);
+        $timing[$step] = round($now - $mark, 1);
+        $mark = $now;
+    };
     $verify = $cfg['verify_cert'] ?? true;
     $ctx = stream_context_create(['ssl' => [
         'verify_peer'      => (bool) $verify,
@@ -110,31 +118,39 @@ function smtp_deliver(array $cfg, string $from, string $to, string $raw): void
         throw new RuntimeException('SMTP connect ' . $cfg['host'] . ':' . $cfg['port'] . ' -> ' . $detail . ' (' . $errno . ')');
     }
     stream_set_timeout($fp, SMTP_TIMEOUT);
+    $lap('connect');
 
     try {
         smtp_cmd($fp, '', [220], 'greeting');
+        $lap('greeting');
         $helo = preg_replace('/[^a-z0-9.\-]/i', '', (string) ($_SERVER['SERVER_NAME'] ?? '')) ?: 'printlab-trier.de';
         smtp_cmd($fp, 'EHLO ' . $helo, [250]);
+        $lap('ehlo');
         if ($cfg['secure'] === 'tls') {
             smtp_cmd($fp, 'STARTTLS', [220]);
             if (!@stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
                 throw new RuntimeException('SMTP STARTTLS -> TLS handshake failed');
             }
             smtp_cmd($fp, 'EHLO ' . $helo, [250]);
+            $lap('starttls');
         }
         smtp_cmd($fp, 'AUTH LOGIN', [334]);
         smtp_cmd($fp, base64_encode((string) $cfg['user']), [334], 'AUTH user');
         smtp_cmd($fp, base64_encode((string) $cfg['pass']), [235], 'AUTH password');
+        $lap('login');
         smtp_cmd($fp, 'MAIL FROM:<' . $from . '>', [250]);
         smtp_cmd($fp, 'RCPT TO:<' . $to . '>', [250, 251]);
         smtp_cmd($fp, 'DATA', [354]);
+        $lap('envelope');
 
         // Dot-stuffing: a line starting with "." must be doubled
         $data = preg_replace('/^\./m', '..', $raw);
         foreach (str_split($data, 65536) as $chunk) {
             if (@fwrite($fp, $chunk) === false) throw new RuntimeException('SMTP DATA -> connection lost while sending');
         }
+        $lap('upload');
         smtp_cmd($fp, "\r\n.", [250], 'DATA end');
+        $lap('server_accept');
         @fwrite($fp, "QUIT\r\n");
     } finally {
         @fclose($fp);
