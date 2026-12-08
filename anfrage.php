@@ -181,10 +181,17 @@ function send_mail(string $to, string $subject, string $text, array $headers, ar
     }
     $t0 = microtime(true);
     try {
-        smtp_deliver($cfg, SHOP_EMAIL, $to, build_message($to, $subject, $text, $headers, $attachments));
+        $raw = build_message($to, $subject, $text, $headers, $attachments);
+        $built = microtime(true) - $t0;
+        $timing = [];
+        smtp_deliver($cfg, SHOP_EMAIL, $to, $raw, $timing);
         remove_backup($backup); // delivered: the mailbox has it, nothing stays on the server
         $took = microtime(true) - $t0;
-        if ($took > 8) mail_log_error(sprintf('SLOW: %s took %.1f s (delivered)', $toShop ? 'request mail' : 'confirmation mail', $took));
+        if ($took > 5) {
+            $steps = [];
+            foreach (['build' => round($built, 1)] + $timing as $step => $sec) $steps[] = $step . ' ' . $sec;
+            mail_log_error(sprintf('SLOW: %s took %.1f s, message %d KB (%s)', $toShop ? 'request mail' : 'confirmation mail', $took, (int) round(strlen($raw) / 1024), implode(', ', $steps)));
+        }
         return true;
     } catch (Throwable $e) {
         mail_log_error($e->getMessage() . ' | ' . ($toShop ? 'request not sent, backup ' . ($backup ?: 'FAILED') : 'confirmation not sent'));
