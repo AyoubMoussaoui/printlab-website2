@@ -75,6 +75,15 @@ All mails (quote, claim, review, confirmations) go out through the info@ mailbox
 
 **Safety net:** before sending, each request (text and files) is copied to `printlab-data/requests/`. The copy is deleted as soon as the mail server accepted the mail; a request that could not be sent stays there for 30 days. Every failed delivery adds a line (server answer, no password) to `printlab-data/mail-errors.log`, so a problem can be diagnosed without server logs.
 
+## Monitoring of the contact form (`health.php`, `inc/selftest-run.php`)
+
+A lost request is expensive, so the form is watched in two ways. Both only read or test; they never change what visitors see.
+
+- **`health.php?token=...`** answers `PRINTLAB_OK` (HTTP 200) when the form can work, otherwise `PRINTLAB_FAIL` (HTTP 503) with the reasons: data folder not writable, disk almost full, `mail-config.php` missing, mailbox login refused (checked without sending a mail, result reused for 10 minutes), requests in `printlab-data/requests` older than 10 minutes (= not delivered), last daily self-test failed or older than 30 hours (or never ran). The token is created on first call and stored in `printlab-data/health-token.txt`; without the right token the page answers 404. An outside service (e.g. UptimeRobot, keyword monitor on `PRINTLAB_OK`) calls it every 5 minutes and sends the alerts.
+- **`inc/selftest-run.php`** (command line only, run once a day as a scheduled task) posts a real test request to the live form with an attachment, then logs in to the info@ mailbox (IMAP, same host as SMTP, port 993; override with `imap_host` / `imap_port` in `mail-config.php`) and waits up to 150 seconds for the request mail (with the attachment) and the confirmation mail. The test mails are found by a random name and deleted again. The result is written to `printlab-data/selftest.json` (read by `health.php`) and `selftest.log`. On failure the script exits with code 1 and, if `alert_to` is set in `mail-config.php`, also mails the reason to that address.
+
+The test cannot see whether a mail reaches a customer's own provider (spam folders): it checks the whole chain up to the shop mailbox.
+
 ## Claim form (Reklamation)
 
 `reklamation.html` posts to the same `anfrage.php` with `form=reklamation`. Required: name, e-mail, type of issue, description, at least one photo of the defect (up to 4) and one of the whole item (up to 2); the order number is optional. Photos larger than 1.2 MB are redrawn in the browser at max. 2000 px as JPEG, so a claim is usually 1 to 3 MB. The shop mail has the photos attached (names start with `Mangel_` or `Artikel_`), the customer gets a short confirmation. Bot filter and the hourly limit are shared with the quote form. The issue types are listed twice: in `reklamation.html` and in `CLAIM_ISSUES` in `anfrage.php` (the server only accepts those values).

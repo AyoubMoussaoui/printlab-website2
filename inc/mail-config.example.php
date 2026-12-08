@@ -10,6 +10,10 @@
    port:   465 with 'ssl', or 587 with 'tls' (STARTTLS)
    user:   the mailbox login, usually the full address
    pass:   the mailbox password
+
+   Optional (monitoring, see README):
+   alert_to:  address that gets a mail when the daily self-test fails
+   imap_host / imap_port: mailbox server for the self-test (default: host, 993)
 */
 return [
     'host'   => 'mail.example.com',
@@ -17,4 +21,5 @@ return [
     'secure' => 'ssl',
     'user'   => 'info@printlab-trier.de',
     'pass'   => 'CHANGE-ME',
+    // 'alert_to' => 'you@example.com',
 ];
