@@ -42,7 +42,8 @@ if ($result['ok']) {
     exit(0);
 }
 
-echo "SELF-TEST FAILED: " . $result['error'] . "\n";
+// Error output: the scheduled task's "only errors" notification mails exactly this
+fwrite(STDERR, "SELF-TEST FAILED: " . $result['error'] . "\n");
 if ($cfg !== null) {
     monitor_alert($cfg, 'ALARM: contact form self-test failed', "The daily test of the PRINT LAB contact form failed.\n\nReason: " . $result['error'] . "\n\nPlease check the form and the mailbox settings. Real requests may be affected; unsent requests are saved in printlab-data/requests.\n");
 }
