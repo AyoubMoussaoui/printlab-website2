@@ -50,7 +50,8 @@
       rating: 'Bitte wähle 1 bis 5 Sterne.',
       email: 'Bitte gib eine gültige E-Mail-Adresse ein oder lass das Feld leer.',
       consent: 'Bitte bestätige, dass wir deine Bewertung veröffentlichen dürfen.',
-      sending: 'Wird gesendet …',
+      sending: 'Bitte einen Moment Geduld …',
+      sendingHint: 'Deine Bewertung wird sicher übertragen. Bitte schließe die Seite nicht.',
       rate: 'Zu viele Anfragen in kurzer Zeit. Bitte versuche es in einer Stunde erneut.',
       failed: 'Das Senden hat leider nicht geklappt. Schick uns deine Bewertung gerne per E-Mail an info@printlab-trier.de.'
     },
@@ -62,7 +63,8 @@
       rating: 'Please choose 1 to 5 stars.',
       email: 'Please enter a valid email address or leave the field empty.',
       consent: 'Please confirm that we may publish your review.',
-      sending: 'Sending …',
+      sending: 'Please wait a moment …',
+      sendingHint: 'Your review is being sent securely. Please do not close this page.',
       rate: 'Too many requests in a short time. Please try again in an hour.',
       failed: 'Unfortunately sending did not work. Feel free to send us your review by email to info@printlab-trier.de.'
     }
@@ -276,20 +278,25 @@
   email.addEventListener('blur', () => setError(email, validateEmail()));
   consent.addEventListener('change', () => { if (consent.checked) consentError.textContent = ''; });
 
-  function showStatus(text, type) {
+  function showStatus(text, type, hint) {
     status.textContent = text;
     status.classList.toggle('is-error', type === 'error');
+    // Waiting state: spinner, progress bar and a hint line (see css/components.css)
+    status.classList.toggle('is-sending', type === 'sending');
+    if (type === 'sending' && hint) status.setAttribute('data-hint', hint);
+    else status.removeAttribute('data-hint');
   }
 
   async function send(data) {
     submitBtn.disabled = true;
-    showStatus(T('sending'));
+    showStatus(T('sending'), 'sending', T('sendingHint'));
     try {
       const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       let body = {};
       try { body = await res.json(); } catch (e) { /* non-JSON reply */ }
       if (res.status === 429) { showStatus(T('rate'), 'error'); return; }
       if (!res.ok || body.ok !== true) throw new Error('HTTP ' + res.status);
+      showStatus(''); // the waiting display ends with the form
       form.hidden = true;
       success.hidden = false;
       success.focus();

@@ -1842,6 +1842,70 @@
   color: #FF8A8E;
 }
 
+/* Waiting while the request is sent: ring spinner, hint line and a sliding
+   magenta bar along the bottom edge (no inline styles needed: CSP) */
+.quote-form__status.is-sending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 16px 24px;
+  border: 1px solid rgba(201, 31, 111, 0.35);
+  border-radius: var(--radius-sm);
+  background-color: rgba(245, 243, 238, 0.05);
+  background-image: linear-gradient(90deg, transparent, var(--color-magenta), transparent);
+  background-repeat: no-repeat;
+  background-size: 40% 3px;
+  background-position: -40% 100%;
+  color: var(--color-offwhite);
+  font-weight: var(--fw-semibold);
+  animation: send-bar 1.6s ease-in-out infinite;
+}
+
+.quote-form__status.is-sending::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(245, 243, 238, 0.16);
+  border-top-color: var(--color-magenta-on-dark);
+  border-radius: 50%;
+  animation: send-spin 0.9s linear infinite;
+}
+
+.quote-form__status.is-sending[data-hint]::after {
+  content: attr(data-hint);
+  max-width: 34em;
+  color: var(--color-text-on-dark-soft);
+  font-size: 13px;
+  font-weight: var(--fw-medium);
+  line-height: 1.45;
+}
+
+@keyframes send-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes send-bar {
+  from { background-position: -40% 100%; }
+  to { background-position: 140% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-form__status.is-sending {
+    animation: none;
+    background-size: 100% 3px;
+    background-position: 0 100%;
+  }
+
+  .quote-form__status.is-sending::before {
+    animation: send-pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes send-pulse {
+    50% { opacity: 0.45; }
+  }
+}
+
 /* ---------- Claim page (reklamation.html) ---------- */
 /* Dark all the way down, also when the page is shorter than the screen */
 .page-dark {
