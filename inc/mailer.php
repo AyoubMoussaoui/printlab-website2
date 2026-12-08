@@ -53,6 +53,10 @@ function mail_config(): ?array
 function mail_log_error(string $message): void
 {
     try {
+        // Server answers can contain the recipient's address: keep customer addresses out of the log
+        $message = preg_replace_callback('/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/', function ($m) {
+            return strcasecmp($m[0], SHOP_EMAIL) === 0 ? $m[0] : '[address]';
+        }, $message);
         $line = date('Y-m-d H:i:s') . ' ' . preg_replace('/\s+/', ' ', $message) . "\n";
         @file_put_contents(reviews_dir() . '/mail-errors.log', $line, FILE_APPEND | LOCK_EX);
     } catch (Throwable $e) {
