@@ -969,6 +969,12 @@
   .mobile-actions__cta {
     display: none;
   }
+
+  /* Longer tagline ("Textildruck & Werbeartikel") must not push the
+     sub-page header into sideways scrolling */
+  .legal-header .brand__tagline {
+    letter-spacing: 0.06em;
+  }
 }
 
 @media (max-width: 359px) {
@@ -1002,7 +1008,8 @@
   }
 
   .legal-header .brand__tagline {
-    letter-spacing: 0.18em;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
   }
 
   .legal-header__actions {
