@@ -242,9 +242,11 @@
     height: 32px;
   }
 
-  /* Tagline would crowd the header actions on phones */
+  /* Small tagline under the wordmark; hidden again on very narrow phones
+     where it would crowd the header actions */
   .brand--mobile .brand__tagline {
-    display: none;
+    font-size: 6.5px;
+    letter-spacing: 0.05em;
   }
 
   .brand--mobile .brand__word {
@@ -974,6 +976,12 @@
      sub-page header into sideways scrolling */
   .legal-header .brand__tagline {
     letter-spacing: 0.06em;
+  }
+}
+
+@media (max-width: 339px) {
+  .brand--mobile .brand__tagline {
+    display: none;
   }
 }
 
