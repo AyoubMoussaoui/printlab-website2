@@ -161,7 +161,7 @@ Each section is self-contained and IDs are stable (`#services`, `#methods`, …)
 
 ## Logo
 
-The logo is a P/L monogram inside a rounded frame (a nod to a screen-printing screen), with the "PRINT LAB" wordmark and the "Textildruck · Trier" tagline. All text in the logo files is converted to outlines, so they don't depend on the font being installed.
+The logo is a P/L monogram inside a rounded frame (a nod to a screen-printing screen), with the "PRINT LAB" wordmark and the "Textildruck & Werbeartikel" tagline. All text in the logo files is converted to outlines, so they don't depend on the font being installed.
 
 | File | Use |
 | --- | --- |
