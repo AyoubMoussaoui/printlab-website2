@@ -396,6 +396,31 @@
     requestAnimationFrame(() => scrollToHash(targetHash));
   });
 
+  /* After a refresh (pull-to-refresh on phones, reload button) some browsers
+     restore a scroll position of a few dozen pixels. The review stars and the
+     top of the headline then sit hidden under the fixed header. If the page
+     comes back only slightly scrolled and the visitor has not scrolled
+     themselves, start at the very top. Deeper positions and #links stay. */
+  (function keepTopAfterRefresh() {
+    if (location.hash) return;
+    let touched = false;
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((type) => {
+      window.addEventListener(type, () => { touched = true; }, { once: true, passive: true });
+    });
+    const fix = () => {
+      if (touched || location.hash) return;
+      const y = window.pageYOffset;
+      if (y > 0 && y <= 140) {
+        const root = document.documentElement;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => { root.style.scrollBehavior = ''; });
+      }
+    };
+    window.addEventListener('pageshow', fix);
+    window.addEventListener('load', () => { fix(); setTimeout(fix, 300); setTimeout(fix, 900); });
+  })();
+
   // Arriving with a hash (e.g. index.html#faq from another page): use the same offset
   window.addEventListener('load', () => {
     const hash = window.location.hash;
