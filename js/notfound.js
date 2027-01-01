@@ -8,7 +8,7 @@
     title: 'Page not found', code: 'Error 404',
     text: 'Unfortunately this page does not exist (any more). You will find everything about our services on the home page. Or send us your request directly.',
     home: 'Go to home page', request: 'Send a request',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   window.PrintlabLang.init(EN, 'Page not found | PRINT LAB Trier');

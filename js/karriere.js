@@ -28,7 +28,7 @@
     apply1: 'Just send us a short email with a few lines about yourself to',
     apply2: '. No CV needed. If you have already made designs, feel free to send a few examples.',
     applyBtn: 'Write an email',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   window.PrintlabLang.init(EN, 'Jobs: part-time assistant / working student (m/f/d) in Trier | PRINT LAB Trier');

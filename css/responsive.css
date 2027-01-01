@@ -20,12 +20,23 @@
   }
 
   .desktop-nav__link {
-    padding-inline: 7px; /* eight items incl. Jobs fit from 1100px */
+    padding-inline: 4px; /* nine items incl. Bestickung and Jobs fit from 1100px */
     font-size: 14px;
   }
 
+  .site-header-desktop__inner {
+    column-gap: 12px;
+  }
+
   .desktop-actions {
-    gap: 12px;
+    gap: 10px;
+  }
+}
+
+/* Nine nav items: slightly tighter than the default up to 1439px */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  .desktop-nav__link {
+    padding-inline: 8px;
   }
 }
 
@@ -127,7 +138,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .method-grid > :last-child {
+  .method-grid:not(.method-grid--4) > :last-child {
     grid-column: 1 / -1;
   }
 

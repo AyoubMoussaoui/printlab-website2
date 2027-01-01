@@ -38,7 +38,7 @@
     thanks: 'Thank you!', thanksText: 'Your feedback helps us a lot. We will check your review and publish it here in the next few days.',
     thanksGoogle: 'Would you like to share it on Google too? We copy your text, you just paste it there.', copyGoogle: 'Copy text & review on Google',
     star1: '1 out of 5 stars', star2: '2 out of 5 stars', star3: '3 out of 5 stars', star4: '4 out of 5 stars', star5: '5 out of 5 stars', stars: 'stars',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   const TEXT = {

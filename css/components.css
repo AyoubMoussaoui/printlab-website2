@@ -3317,3 +3317,141 @@
 .promo-note--form strong {
   color: var(--color-magenta-on-dark);
 }
+
+/* ---------- Embroidery page (bestickung-trier.html) ---------- */
+.stick-hero {
+  padding-block: 56px 96px;
+}
+
+.stick-hero__title {
+  max-width: 880px;
+}
+
+.stick-hero__lead {
+  max-width: 720px;
+  margin-top: 24px;
+}
+
+.stick-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.stick-hero__facts {
+  margin-top: 40px;
+}
+
+.breadcrumb {
+  margin-bottom: 40px;
+}
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-muted-on-dark);
+  font-size: 14px;
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  content: "›";
+  margin-right: 8px;
+}
+
+.breadcrumb__link {
+  color: var(--color-text-on-dark-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb__link:hover {
+  color: var(--color-offwhite);
+}
+
+.stick-note {
+  max-width: 760px;
+  margin-top: 32px;
+  color: var(--color-text-on-dark-soft);
+  font-size: 16px;
+}
+
+.stick-note--light {
+  color: var(--color-text-soft);
+}
+
+.stick-link {
+  margin-top: 20px;
+  border-color: var(--color-line-dark);
+  color: var(--color-offwhite);
+}
+
+.stick-link:hover {
+  border-color: var(--color-magenta-on-dark);
+  color: var(--color-magenta-on-dark);
+}
+
+.related {
+  margin-top: 56px;
+}
+
+.related__title {
+  color: var(--color-muted-on-dark);
+  font-size: 13px;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.related__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related__link {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--color-line-dark);
+  border-radius: var(--radius-pill);
+  color: var(--color-offwhite);
+  font-size: 15px;
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.related__link:hover {
+  border-color: var(--color-magenta-on-dark);
+  color: var(--color-magenta-on-dark);
+}
+
+/* Embroidery page: three benefit cards stack on phones instead of 2 + 1 */
+@media (max-width: 767px) {
+  .service-grid.service-grid--stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Four techniques (incl. Bestickung): 2 x 2 instead of 3 + 1 */
+.method-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.method-grid--4 > :last-child {
+  grid-column: auto;
+}
+
+@media (max-width: 767px) {
+  .method-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

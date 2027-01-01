@@ -35,23 +35,23 @@
      2. i18n
      ------------------------------------------------------------------------ */
   const EN = {
-    'skip': 'Skip to content', 'nav.services': 'Products', 'nav.methods': 'Techniques',
+    'skip': 'Skip to content', 'nav.services': 'Products', 'nav.methods': 'Techniques', 'nav.stick': 'Embroidery',
     'nav.how': 'Process', 'nav.forwho': 'Who for?', 'nav.references': 'Examples',
     'nav.prices': 'Prices', 'nav.contact': 'Contact', 'nav.jobs': 'Jobs', 'cta.inquire': 'Enquire',
     'hero.title1': 'Your design.', 'hero.title2': 'Your finish.',
     'hero.usp': 'No minimum order, printing from just\u00a01\u00a0piece.',
-    'hero.lead': 'We print textiles, promotional items and accessories, with your design or one we create for you.',
+    'hero.lead': 'We finish textiles, promotional items and accessories by printing and embroidery, with your design or one we create for you.',
     'hero.cta1': 'Request a quote', 'hero.cta2': 'Our products',
     'fact.1': 'From one-offs to club orders', 'fact.2': 'We check your file for free', 'fact.3': 'Quote usually by the next working day', 'fact.4': 'Pick up in Trier or have it shipped',
     'services.kicker': 'Products', 'services.title1': 'Your product.', 'services.title2': 'Your finish.', 'services.cta': 'Request product',
-    'services.intro': 'We order proven branded blanks for you and finish every piece individually with DTF, screen or special printing. Every product is available from just 1 piece, with no minimum order. Pick a product and send us your request, or bring your own piece.',
+    'services.intro': 'We order proven branded blanks for you and finish every piece individually with DTF, screen or special printing, and with embroidery on request. With textile printing every product is available from just 1 piece, with no minimum order. For embroidery we tell you the minimum quantity in your quote. Pick a product and send us your request, or bring your own piece.',
     'services.1.t': 'T-shirts', 'services.1.d': 'The classic for teams, events and merch. From basic to premium cotton, in many colours and sizes.',
-    'services.2.t': 'Hoodies & sweatshirts', 'services.2.d': 'Warm companions with a strong look. Chest, back or sleeve: we print every position.',
-    'services.3.t': 'Caps & beanies', 'services.3.d': 'Snapbacks, trucker caps and beanies with your logo, ideal for crews, clubs and brands.',
+    'services.2.t': 'Hoodies & sweatshirts', 'services.2.d': 'Warm companions with a strong look. Chest, back or sleeve: we print every position. Embroidery is available on request.',
+    'services.3.t': 'Caps & beanies', 'services.3.d': 'Snapbacks, trucker caps and beanies with your logo, printed or embroidered on request, ideal for crews, clubs and brands.',
     'services.4.t': 'Bags & totes', 'services.4.d': 'Tote bags, gym bags and shoppers. Sustainable promo pieces people love to carry.',
     'services.5.t': 'Promotional items', 'services.5.d': 'Mugs, water bottles, calendars, pens, stickers and much more, with your logo. Looking for something specific? Just ask.',
     'services.6.t': 'Your own item', 'services.6.d': 'Already have the perfect piece? Hand it over to us by arrangement and we check the material and print it for you.',
-    'methods.kicker': 'Techniques', 'methods.title': 'The right technique for your project',
+    'methods.kicker': 'Techniques', 'methods.4.t': 'Embroidery', 'methods.4.d': 'The design is stitched onto the textile with thread: high-quality, raised and durable.', 'methods.4.p1': 'Ideal for logos and lettering', 'methods.4.p2': 'For polo shirts, caps, jackets and workwear', 'methods.4.p3': 'Price and minimum quantity in your quote', 'methods.4.cta': 'More about embroidery', 'methods.title': 'The right technique for your project',
     'methods.intro': 'We give you honest advice on which process fits your motif, material and quantity.',
     'methods.1.t': 'DTF printing', 'methods.1.d': 'Direct-to-film for brilliant, detailed motifs, including gradients and fine lines.',
     'methods.1.p1': 'From single pieces to large orders', 'methods.1.p2': 'Detailed, full-colour motifs', 'methods.1.p3': 'Suitable for almost all textiles',
@@ -59,14 +59,14 @@
     'methods.2.p1': 'Extremely durable prints', 'methods.2.p2': 'Ideal for larger quantities', 'methods.2.p3': 'Strong spot colours',
     'methods.3.t': 'Special printing', 'methods.3.d': 'For special materials such as EVA, plastics or promotional items, we find the right solution.',
     'methods.3.tag3': 'Special transfer',
-    'how.kicker': 'Process', 'how.title': 'Your print in 5 steps',
+    'how.kicker': 'Process', 'how.title': 'Your project in 5 steps',
     'how.1.t': 'Request', 'how.1.d': 'Send us your idea and quantity.',
     'how.2.t': 'Design', 'how.2.d': 'On request, we create several proposals.',
     'how.3.t': 'Selection', 'how.3.d': 'You choose product, colour and design.',
-    'how.4.t': 'Production', 'how.4.d': 'We print and finish your products.',
+    'how.4.t': 'Production', 'how.4.d': 'We finish your products, printed or embroidered.',
     'how.5.t': 'Done', 'how.5.d': 'Pick-up or shipping.',
     'forwho.kicker': 'Who for?', 'forwho.title': 'For everyone with something to show.',
-    'forwho.text': 'Workwear, teamwear, merch, promotional items or one-off pieces: we print for small and large projects.',
+    'forwho.text': 'Workwear, teamwear, merch, promotional items or one-off pieces: we finish for small and large projects, printed or embroidered.',
     'forwho.1.t': 'Businesses', 'forwho.1.d': 'Corporate wear, merch & promotional items',
     'forwho.2.t': 'Trades & hospitality', 'forwho.2.d': 'Workwear & team outfits',
     'forwho.3.t': 'Clubs', 'forwho.3.d': 'Club apparel & fan gear',
@@ -94,7 +94,7 @@
     'form.product': 'Which product?', 'form.blank': 'No print: just the item (blank)', 'form.blankHint': 'Price on request.',
     'form.pTshirt': 'T-shirts', 'form.pHoodie': 'Hoodies', 'form.pCap': 'Caps & beanies', 'form.pBag': 'Bags',
     'form.pPromo': 'Promotional items', 'form.own': 'Own item', 'form.other': 'Other', 'form.qty': 'Quantity', 'form.qtyPh': 'e.g. 1 or 50', 'form.qtyHint': 'No minimum order, from just 1 piece.',
-    'form.color': 'Colour', 'form.colorPh': 'e.g. black', 'form.position': 'Print position',
+    'form.color': 'Colour', 'form.colorPh': 'e.g. black', 'form.position': 'Position', 'form.finish': 'Finishing', 'form.finPrint': 'Print', 'form.finStick': 'Embroidery', 'form.finAdvice': 'I would like advice', 'form.qtyHintStick': 'Embroidery can have a minimum quantity. We tell you in your quote what is possible.',
     'form.posFront': 'Front', 'form.posBack': 'Back', 'form.posBoth': 'Front & back', 'form.posUnsure': 'Not sure yet',
     'form.extras': 'Colour & preferred date',
     'form.step1': 'Step 1 of 2', 'form.step1Title': 'Your project', 'form.step2': 'Step 2 of 2', 'form.step2Title': 'Contact & file',
@@ -112,7 +112,7 @@
     'form.submit': 'Request quote', 'form.note': 'Free & non-binding. Reply usually within 24 hours (on working days).',
     'form.privacy': 'How we handle your details is explained in our',
     'form.privacyLink': 'privacy policy (German)',
-    'footer.payment': 'Payment & delivery', 'footer.claim': 'Claims', 'footer.review': 'Reviews', 'footer.imprint': 'Imprint', 'footer.privacy': 'Privacy',
+    'footer.stick': 'Embroidery', 'footer.payment': 'Payment & delivery', 'footer.claim': 'Claims', 'footer.review': 'Reviews', 'footer.imprint': 'Imprint', 'footer.privacy': 'Privacy',
     'aria.lang': 'Choose language', 'aria.home': 'PRINT LAB Trier home page', 'aria.nav': 'Main navigation',
     'aria.navMobile': 'Mobile navigation', 'aria.trust': 'Our advantages', 'aria.top': 'PRINT LAB Trier, back to top',
     'aria.wa': 'Message us on WhatsApp', 'aria.backTop': 'Back to top',
@@ -124,7 +124,7 @@
     'prices.transferNote': 'You bring your own textile. The price depends on size, printing method and quantity.',
     'prices.legal': 'All prices are final prices plus shipping (none for pick-up). No VAT is charged under the small business rule (§ 19 UStG).',
     'prices.moreTitle': 'Other products',
-    'prices.moreText': 'Caps, bags, slides, accessories and special items: prices vary more here depending on product, material, printing method, print area and quantity, so we calculate them individually.',
+    'prices.moreText': 'Caps, bags, slides, accessories and special items: prices vary more here depending on product, material, printing method, print area and quantity, so we calculate them individually. There are no guide prices for embroidery; we give you the price in your quote.',
     'prices.moreCta': 'Ask for a price',
     'prices.bulkTitle': 'For larger orders',
     'prices.bulkText': 'For clubs, companies, teams, bachelor parties and larger quantities we create an individual quote with a matching volume price.',
@@ -134,9 +134,10 @@
     'faq.title': 'Frequently asked questions.',
     'faq.intro': 'Your question is not here? Just write to us using the', 'faq.introLink': 'request form',
     'faq.q1': 'Is there a minimum order?',
-    'faq.a1': 'No, you can order from a single piece. We offer screen printing from 10 pieces; for smaller quantities we recommend DTF printing.',
+    'faq.a1': 'With textile printing you can order from a single piece. We offer screen printing from 10 pieces; for smaller quantities we recommend DTF printing. Embroidery and some promotional items can have a minimum quantity; we tell you in advance in your quote.',
+    'faq.q14': 'Do you also offer embroidery?', 'faq.a14': 'Yes. You can have logos and designs embroidered on polo shirts, hoodies, caps, jackets, workwear, club clothing, towels and bags. We advise you, prepare your design and take care of coordination and order handling. We give you price, minimum quantity and time frame in your quote. You can find more information on our page about', 'faq.a14Link': 'embroidery',
     'faq.q2': 'How long does my order take?',
-    'faq.a2': 'Once you approve the design, production usually takes 5 working days. Shipping adds 1 to 3 working days. Have a fixed date, for example an event or a bachelor party? Just add it to your request and we will tell you honestly whether it works.',
+    'faq.a2': 'Once you approve the design, production usually takes 5 working days. Shipping adds 1 to 3 working days. Have a fixed date, for example an event or a bachelor party? Just add it to your request and we will tell you honestly whether it works. For embroidery we give you the time frame in your quote.',
     'faq.q3': 'When will I get my quote?',
     'faq.a3': 'Usually within 24 hours (on working days) of your request, free and non-binding.',
     'faq.q4': "I don't have a design yet. Can you help?",
@@ -145,8 +146,8 @@
     'faq.a5': 'Ideally a vector file (PDF, SVG, AI or EPS). PNG or JPG work too. Not sure? Just send what you have: we check your file for free and get back to you if anything is missing.',
     'faq.q6': 'How do I send you my file?',
     'faq.a6': 'Simply upload your file directly in the request form, up to 3 files at once. You can also send it to us later by email or WhatsApp.',
-    'faq.q7': 'Which printing method is right for me?',
-    'faq.a7': 'DTF printing suits single pieces as well as large orders, especially for detailed, colourful designs. Screen printing is ideal from 10 pieces for larger runs and is especially durable. For special materials such as plastic or EVA there is special printing. We are happy to advise which method fits your project.',
+    'faq.q7': 'Which method is right for me?',
+    'faq.a7': 'DTF printing suits single pieces as well as large orders, especially for detailed, colourful designs. Screen printing is ideal from 10 pieces for larger runs and is especially durable. For special materials such as plastic or EVA there is special printing. For stitched logos on polo shirts, caps or jackets, embroidery is an option. We are happy to advise which method fits your project.',
     'faq.q8': 'Can I bring my own items?',
     'faq.a8': 'Yes! Hand your piece over to us in Trier by arrangement. We first check whether the material and surface are suitable for printing. The transfer alone starts at €10.00.',
     'faq.q10': 'How long does the print last?',
@@ -580,11 +581,12 @@
       if (!summaryEl) return;
       const product = form.querySelector('input[name="product"]:checked');
       const position = form.querySelector('input[name="position"]:checked');
+      const finish = form.querySelector('input[name="finish"]:checked');
       const delivery = form.querySelector('input[name="delivery"]:checked');
       const label = (input) => (input ? input.closest('label').textContent.trim() : '');
       const qty = form.querySelector('#f-qty').value.trim();
       const blank = isBlank();
-      summaryEl.textContent = [label(product), blank ? t('blankShort') : '', qty ? qty + ' ' + t('pcs') : '', blank ? '' : label(position), label(delivery)]
+      summaryEl.textContent = [label(product), blank ? t('blankShort') : label(finish), qty ? qty + ' ' + t('pcs') : '', blank ? '' : label(position), label(delivery)]
         .filter(Boolean).join(' · ');
     }
 
@@ -656,7 +658,8 @@
     function isBlank() { return Boolean(blankBox && blankBox.checked && !blankBox.disabled); }
     function updateBlank() {
       if (!blankBox) return;
-      const own = radioValue('product') === 'Eigener Artikel';
+      // Own item or embroidery: there is no "blank" (unprinted) variant
+      const own = radioValue('product') === 'Eigener Artikel' || radioValue('finish') === 'Bestickung';
       blankBox.disabled = own;
       if (own) blankBox.checked = false;
       blankOption.hidden = own;
@@ -664,6 +667,27 @@
     }
     if (blankBox) blankBox.addEventListener('change', updateBlank);
     updateBlank(); // the browser may restore a ticked box after a reload
+
+    /* ---- Veredelung (Druck / Bestickung / Beratung): embroidery has no
+       "ab 1 Stück" promise, so the quantity hint changes with it. */
+    const qtyHintDefault = form.querySelector('[data-qty-default]');
+    const qtyHintStick = form.querySelector('[data-qty-stick]');
+    function updateFinish() {
+      const stick = radioValue('finish') === 'Bestickung';
+      if (qtyHintDefault) qtyHintDefault.hidden = stick;
+      if (qtyHintStick) qtyHintStick.hidden = !stick;
+      updateBlank();
+      if (currentStep === 2) updateSummary();
+    }
+    form.querySelectorAll('input[name="finish"]').forEach((r) => r.addEventListener('change', updateFinish));
+    // "Bestickung anfragen" on the embroidery page opens the form with it chosen
+    try {
+      if (new URLSearchParams(window.location.search).get('anfrage') === 'bestickung') {
+        const stickRadio = form.querySelector('input[name="finish"][value="Bestickung"]');
+        if (stickRadio) stickRadio.checked = true;
+      }
+    } catch (e) { /* old browser: the visitor picks it in the form */ }
+    updateFinish(); // also covers a choice the browser restored after a reload
 
     /* ---- "Noch kein Design": the customer wants design proposals. Shown
        with the upload (hidden for "Ohne Druck"); a short note asks for the
@@ -807,16 +831,16 @@
     function buildSummary(data) {
       const rows = [
         ['Name', data.get('name')], ['E-Mail', data.get('email')], ['Telefon', data.get('phone')],
-        ['Produkt', data.get('product')], ['Druck', data.get('blank') ? 'ohne Druck (Blanko)' : ''], ['Stückzahl', data.get('quantity')], ['Farbe', data.get('color')],
-        ['Druckposition', data.get('position')], ['Design', data.get('design_service') ? 'bitte Vorschläge erstellen (noch kein Design)' : ''],
+        ['Produkt', data.get('product')], ['Veredelung', data.get('finish')], ['Druck', data.get('blank') ? 'ohne Druck (Blanko)' : ''], ['Stückzahl', data.get('quantity')], ['Farbe', data.get('color')],
+        [data.get('finish') === 'Bestickung' ? 'Stickposition' : 'Druckposition', data.get('position')], ['Design', data.get('design_service') ? 'bitte Vorschläge erstellen (noch kein Design)' : ''],
         ['Wunschtermin', formatDate(data.get('deadline'))],
         ['Lieferung', data.get('delivery')], ['PLZ und Ort', data.get('delivery') === 'Versand' ? data.get('zip') : ''],
         ['Nachricht', data.get('message')]
       ];
       // Christmas campaign (dates in js/head.js), only for print orders
       const promoClass = document.documentElement.classList;
-      if (!data.get('blank') && promoClass.contains('promo-now')) rows.push(['Weihnachtsaktion', '10 % (Beauftragung bis 14.12.2026)']);
-      else if (!data.get('blank') && promoClass.contains('promo-soon')) rows.push(['Weihnachtsaktion', '10 % bei Beauftragung vom 14.11. bis 14.12.2026']);
+      if (!data.get('blank') && data.get('finish') !== 'Bestickung' && promoClass.contains('promo-now')) rows.push(['Weihnachtsaktion', '10 % (Beauftragung bis 14.12.2026)']);
+      else if (!data.get('blank') && data.get('finish') !== 'Bestickung' && promoClass.contains('promo-soon')) rows.push(['Weihnachtsaktion', '10 % bei Beauftragung vom 14.11. bis 14.12.2026']);
       if (selectedFiles.length && !data.get('blank')) rows.push(['Datei', t('fileLine')]);
       return rows.filter((r) => r[1]).map((r) => r[0] + ': ' + r[1]).join('\n');
     }
@@ -960,7 +984,7 @@
       const data = new FormData(form);
       data.delete('website'); // honeypot is never sent
       data.delete('files[]');
-      if (isBlank()) { data.delete('position'); data.delete('design_service'); }
+      if (isBlank()) { data.delete('position'); data.delete('design_service'); data.delete('finish'); }
       else selectedFiles.forEach((file) => data.append('files[]', file, file.name));
       if (!isBlank()) data.delete('blank');
       data.set('t', String(formStart));

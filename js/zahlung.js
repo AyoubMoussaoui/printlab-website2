@@ -19,12 +19,12 @@
     payBank: 'Bank transfer (prepayment)',
     payNote: 'Production starts immediately after payment is received. All prices are final prices. Under § 19 UStG (German small business regulation) no VAT is charged.',
     shipTitle: 'Shipping & pickup',
-    ship1a: 'Production usually takes', ship1b: '5 working days', ship1c: 'after your approval. Shipping takes another 1 to 3 working days.',
+    ship1a: 'Production usually takes', ship1b: '5 working days', ship1c: 'after your approval. Shipping takes another 1 to 3 working days. For embroidery we give you the production time in your quote.',
     ship2a: 'Shipping within Germany:', ship2b: 'Standard €7.50, express €14.00. Free shipping from an order value of €199.',
     ship3a: 'Pickup:', ship3b: 'By prior arrangement directly in Trier (free of charge).',
     ship4: 'Need your order by a fixed date? Let us know in your request – we will tell you honestly whether it is possible.',
     customTitle: 'Custom work & right of withdrawal',
-    customText: 'Printed and finished products are made individually to your specifications and wishes (e.g. with DTF or screen printing). Under § 312g (2) no. 1 BGB (German Civil Code), the statutory right of withdrawal does not apply to goods made to customer specifications or clearly tailored to your personal needs.',
+    customText: 'Printed, embroidered and finished products are made individually to your specifications and wishes (e.g. with DTF printing, screen printing or embroidery). Under § 312g (2) no. 1 BGB (German Civil Code), the statutory right of withdrawal does not apply to goods made to customer specifications or clearly tailored to your personal needs.',
     blank1: 'For unprinted items (no print), however, the statutory right of withdrawal applies:', blank2: 'withdrawal notice',
     wbTitle: 'Withdrawal notice for unprinted items',
     wbIntro: 'This notice applies to consumers who order unprinted items (without print or finishing) from us. There is no right of withdrawal for printed or finished items (see above).',
@@ -36,7 +36,7 @@
     defectBtn: 'Go to claims',
     askTitle: 'Any questions?', ask1: 'Just write to us at', ask2: 'or on WhatsApp. We are happy to help.',
     askBtn: 'Send a request',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   window.PrintlabLang.init(EN, 'Payment & delivery | PRINT LAB Trier');
