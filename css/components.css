@@ -3436,7 +3436,7 @@
 
 /* Embroidery page: three benefit cards stack on phones instead of 2 + 1 */
 @media (max-width: 767px) {
-  .service-grid--stack {
+  .service-grid.service-grid--stack {
     grid-template-columns: minmax(0, 1fr);
   }
 }
