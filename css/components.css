@@ -3455,3 +3455,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.hero__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-magenta);
+  text-underline-offset: 3px;
+}
+
+.hero__link:hover,
+.hero__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
