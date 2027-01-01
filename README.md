@@ -23,6 +23,7 @@ reviews.json       starting list of reviews, copied to the server once (see "Rev
 reviews.php        approved reviews as JSON for the pages
 freigabe.php       approve / reject / remove a review (links in the review e-mail)
 inc/reviews.php    review storage and signed links (not public)
+bestickung-trier.html  landing page for embroidery (Bestickung): benefits, products, comparison with printing, process, FAQ; own Service/FAQ/Breadcrumb structured data; English in `js/bestickung-trier.js`. No prices, minimum quantities or production times are stated on purpose (they are given in the quote). The quote form's optional "Veredelung" choice (Druck / Bestickung / Beratung) is sent as `finish` and reaches the shop e-mail and the customer confirmation; `?anfrage=bestickung` on the home page opens the form with Bestickung chosen.
 karriere.html      jobs page (student assistant opening, Google for Jobs data), linked in every footer
 reklamation.html   claim page ("Reklamation & Mängelanzeige"), linked in every footer
 impressum.html     legal notice (§ 5 DDG)
@@ -60,7 +61,7 @@ A live design configurator (upload a logo, see it on a T-shirt or hoodie, send t
 
 The form posts to `anfrage.php` on the netcup server (`CONFIG.formEndpoint` in `js/main.js`). The script:
 
-- checks the fields again (name, e-mail, product, quantity, Abholung/Versand, optional position, Wunschtermin and PLZ),
+- checks the fields again (name, e-mail, product, quantity, Abholung/Versand, optional Veredelung (`finish`, only Druck, Bestickung or Beratung are accepted; Bestickung has no "Ohne Druck" variant and no print promotion), optional position, Wunschtermin and PLZ),
 - e-mails the request to `info@printlab-trier.de` (sent through the info@ mailbox, see "E-mail sending" below) with up to 3 uploaded files attached (PNG, JPG, PDF, SVG, AI, EPS, PSD, TIF, WebP, HEIC; max. 15 MB together). "Reply-To" is the customer, so replying in the mail app answers them directly,
 - sends the customer a short confirmation (fixed text plus product, quantity, date and delivery; their free text is never echoed back),
 - filters bots with a hidden honeypot field and a time check (submissions faster than 3 seconds are ignored), and limits each IP to 5 sent requests per hour (only a one-way hash of the IP is kept, for at most a day).
@@ -141,7 +142,7 @@ It adds a fingerprint (`?v=…`) to all CSS/JS links in the HTML pages. Without 
 Run all checks locally before pushing:
 
 ```
-npx html-validate index.html reklamation.html karriere.html zahlung.html bewertungen.html impressum.html datenschutz.html 404.html
+npx html-validate index.html bestickung-trier.html reklamation.html karriere.html zahlung.html bewertungen.html impressum.html datenschutz.html 404.html
 node --check js/main.js
 node .github/scripts/check-links.mjs
 node .github/scripts/stamp-assets.mjs --check

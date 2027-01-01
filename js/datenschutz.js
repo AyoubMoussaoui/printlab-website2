@@ -32,7 +32,7 @@
     p41: 'If sending ever fails, you can send your prepared request by email or WhatsApp instead. The same applies if you write to us directly by email. Section 5 also applies to messages via WhatsApp.',
     p42: 'In doing so, we process the data you provide to us, in particular:',
     p43: 'Name and email address, optionally your phone number',
-    p44: 'Details of your order (product, quantity, colour, print position, preferred date, pickup or shipping with postcode and town, message)',
+    p44: 'Details of your order (product, finishing, quantity, colour, print or embroidery position, preferred date, pickup or shipping with postcode and town, message)',
     p45: 'Files you upload or attach, for example logos or designs',
     p46: 'There is a separate form for claims (page “Claims”). It works in the same way: your details (name, email address, optionally the order number, the type of issue and your description) and the photos you upload are transmitted in encrypted form to our server and sent from there by email to our mailbox, without being stored permanently on the server (only if sending exceptionally fails, a copy is kept for up to 30 days). Large photos are already reduced in size in your browser. We use this data to examine your claim and to find a solution with you. The legal basis is Art. 6 (1) (b) GDPR (performance of a contract and warranty).',
     p47: 'If you apply to us by email (page “Jobs”), we process your details and documents only for the application process. The legal basis is Art. 6 (1) (b) GDPR (steps prior to an employment relationship). If we do not end up working together, we delete your application no later than six months after the end of the process.',
@@ -70,7 +70,7 @@
     p9: 'Just send us an email to',
     p70: 'Right to lodge a complaint with a supervisory authority',
     p10: 'You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is the State Commissioner for Data Protection and Freedom of Information of Rhineland-Palatinate',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   window.PrintlabLang.init(EN, 'Privacy policy | PRINT LAB Trier');

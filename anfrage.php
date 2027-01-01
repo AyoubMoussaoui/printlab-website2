@@ -38,6 +38,8 @@ const REVIEW_ROLES  = ['Privat', 'Verein', 'Unternehmen', 'Schule / Hochschule',
 // 'Flaschen / Zubehör' was the old name of 'Werbeartikel' (still accepted from cached pages)
 const QUOTE_PRODUCTS  = ['T-Shirts', 'Hoodies / Sweatshirts', 'Caps / Mützen', 'Taschen / Beutel', 'Werbeartikel', 'Flaschen / Zubehör', 'Eigener Artikel', 'Sonstiges'];
 const QUOTE_POSITIONS = ['Vorne', 'Hinten', 'Vorne und hinten', 'Noch unklar'];
+// "Veredelung" in the quote form (optional): print, embroidery or "advise me"
+const QUOTE_FINISHES  = ['Druck', 'Bestickung', 'Beratung'];
 const MIN_SECONDS   = 3;  // faster than this is a bot
 const RATE_LIMIT    = 5;  // submissions per IP and hour
 
@@ -437,6 +439,13 @@ $color    = field('color', 80);
 $position = field('position', 80);
 // "Ohne Druck": plain items only (no print position, no files)
 $blank    = field('blank', 2) === 'Ja';
+// Veredelung: only the values the form offers. Embroidery has no unprinted
+// ("Ohne Druck") variant and no Christmas print discount.
+$finish   = field('finish', 20);
+if (!in_array($finish, QUOTE_FINISHES, true)) $finish = '';
+$embroidery = $finish === 'Bestickung';
+if ($embroidery) $blank = false;
+elseif ($blank) $finish = '';
 if ($blank) $position = '';
 // The form no longer asks "Design vorhanden?" (uploading is optional);
 // older senders may still send Ja or Nein
@@ -445,7 +454,7 @@ $design   = in_array(field('has_design', 4), ['Ja', 'Nein'], true) ? field('has_
 // with "Ohne Druck", where nothing is printed)
 $designService = !$blank && field('design_service', 2) === 'Ja';
 // Christmas campaign: only for print orders
-$promo = $blank ? '' : promo_phase();
+$promo = ($blank || $embroidery) ? '' : promo_phase();
 $deadline = field('deadline', 10);
 $delivery = field('delivery', 40);
 $zip      = field('zip', 80);
@@ -494,10 +503,11 @@ $rows = [
     'E-Mail'        => $email,
     'Telefon'       => $phone,
     'Produkt'       => $product,
+    'Veredelung'    => $finish === 'Beratung' ? 'Beratung gewünscht (Druck oder Bestickung)' : $finish,
     'Druck'         => $blank ? 'ohne Druck (Blanko), Preis auf Anfrage' : '',
     'Stückzahl'     => $quantity,
     'Farbe'         => $color,
-    'Druckposition' => $position . ($view !== '' ? ' (' . $view . ')' : ''),
+    ($embroidery ? 'Stickposition' : 'Druckposition') => $position . ($view !== '' ? ' (' . $view . ')' : ''),
     'Druckgröße'    => $printSize,
     'Auflösung'     => $dpi !== '' ? 'ca. ' . $dpi . ' dpi' . ((int) $dpi < 150 ? ' (gering, bitte prüfen)' : '') : '',
     'Größen'        => $sizeText,
@@ -519,7 +529,7 @@ $shopText = "Neue Anfrage über printlab-trier.de\n\n" . rows_to_text($rows)
     . ($message !== '' ? "\n\nNachricht:\n" . $message : '')
     . "\n\nAntworten: einfach auf diese E-Mail antworten, sie geht direkt an " . $email . '.';
 
-$shopSubject = 'Neue Anfrage: ' . $product . ($blank ? ' (ohne Druck)' : '') . ($designService ? ' (mit Design)' : '') . ', ' . $quantity . ' Stk. (' . $name . ')';
+$shopSubject = 'Neue Anfrage: ' . $product . ($blank ? ' (ohne Druck)' : '') . ($embroidery ? ' (Bestickung)' : '') . ($designService ? ' (mit Design)' : '') . ', ' . $quantity . ' Stk. (' . $name . ')';
 $safeName = str_replace(['"', '\\'], '', $name);
 $shopHeaders = [
     'From: ' . enc_header('PRINT LAB Website') . ' <' . SHOP_EMAIL . '>',
@@ -538,6 +548,9 @@ $greetName = greet_name($name);
 $summary = rows_to_text([
     ($lang === 'en' ? 'Product' : 'Produkt') => trim((in_array($product, QUOTE_PRODUCTS, true) ? $product : '') . ($blank ? ($lang === 'en' ? ' (no print)' : ' (ohne Druck)') : '')),
     ($lang === 'en' ? 'Quantity' : 'Stückzahl') => $quantity . ($sizeText !== '' ? ' (' . $sizeText . ')' : ''),
+    ($lang === 'en' ? 'Finishing' : 'Veredelung') => $finish === '' ? '' : ($lang === 'en'
+        ? ['Druck' => 'Print', 'Bestickung' => 'Embroidery', 'Beratung' => 'Advice wanted'][$finish]
+        : ($finish === 'Beratung' ? 'Beratung gewünscht' : $finish)),
     ($lang === 'en' ? 'Colour' : 'Farbe') => echo_safe($color),
     ($lang === 'en' ? 'Position' : 'Position') => in_array($position, QUOTE_POSITIONS, true) ? $position : '',
     'Design' => $designService ? ($lang === 'en' ? 'proposals by PRINT LAB' : 'Vorschläge von PRINT LAB') : '',
@@ -560,6 +573,7 @@ if ($lang === 'en') {
     $confirmText = "Hello" . $greetName . ",\n\n"
         . "thank you for your request! We have received it and will get back to you with a non-binding quote usually within 24 hours (on working days).\n\n"
         . $summary . "\n\n"
+        . ($embroidery ? "About embroidery: we will check your design and product and give you the price, minimum quantity and time frame in your quote.\n\n" : '')
         . ($blank ? "Unprinted items come with a 14-day statutory right of withdrawal for consumers. Withdrawal notice and model form: https://" . SITE_URL . "/zahlung#widerrufsbelehrung\n\n" : '')
         . "If you would like to add a file or a note, simply reply to this email.\n"
         . "You can also reach us on WhatsApp: " . WHATSAPP . "\n\n"
@@ -569,6 +583,7 @@ if ($lang === 'en') {
     $confirmText = "Hallo" . $greetName . ",\n\n"
         . "vielen Dank für deine Anfrage! Sie ist bei uns angekommen und wir melden uns in der Regel innerhalb von 24 Stunden (werktags) mit einem unverbindlichen Angebot bei dir.\n\n"
         . $summary . "\n\n"
+        . ($embroidery ? "Zur Bestickung: Wir prüfen dein Motiv und dein Produkt und nennen dir Preis, Mindestmenge und Zeitrahmen im Angebot.\n\n" : '')
         . ($blank ? "Für unbedruckte Artikel gilt für Verbraucher ein gesetzliches Widerrufsrecht von 14 Tagen. Widerrufsbelehrung und Muster-Widerrufsformular: https://" . SITE_URL . "/zahlung#widerrufsbelehrung\n\n" : '')
         . "Möchtest du noch eine Datei oder einen Hinweis ergänzen? Antworte einfach auf diese E-Mail.\n"
         . "Du erreichst uns auch per WhatsApp: " . WHATSAPP . "\n\n"

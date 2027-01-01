@@ -23,7 +23,7 @@
     linksText: 'This website contains links to external third-party websites (e.g. Instagram and WhatsApp) whose content we have no influence on. The respective provider or operator of those pages is always responsible for their content. No legal violations were apparent at the time of linking. Should we become aware of any infringements, we will remove such links immediately.',
     copyright: 'Copyright',
     copyrightText: 'The content, designs and photos published on this website are subject to German copyright law. Any reproduction, editing, distribution or other use beyond the limits of copyright law requires the written consent of PRINT LAB Trier. Designs that we print on behalf of our customers remain their property.',
-    footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
+    footerStick: 'Embroidery', footerPayment: 'Payment & delivery', footerClaim: 'Claims', footerReview: 'Reviews', footerImprint: 'Imprint', footerPrivacy: 'Privacy',
     'aria.home': 'PRINT LAB Trier home page', 'aria.lang': 'Choose language'
   };
   window.PrintlabLang.init(EN, 'Legal notice | PRINT LAB Trier');
