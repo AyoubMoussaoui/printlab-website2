@@ -3440,3 +3440,18 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Four techniques (incl. Bestickung): 2 x 2 instead of 3 + 1 */
+.method-grid--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.method-grid--4 > :last-child {
+  grid-column: auto;
+}
+
+@media (max-width: 767px) {
+  .method-grid--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

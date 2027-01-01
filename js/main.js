@@ -51,7 +51,7 @@
     'services.4.t': 'Bags & totes', 'services.4.d': 'Tote bags, gym bags and shoppers. Sustainable promo pieces people love to carry.',
     'services.5.t': 'Promotional items', 'services.5.d': 'Mugs, water bottles, calendars, pens, stickers and much more, with your logo. Looking for something specific? Just ask.',
     'services.6.t': 'Your own item', 'services.6.d': 'Already have the perfect piece? Hand it over to us by arrangement and we check the material and print it for you.',
-    'methods.kicker': 'Techniques', 'methods.stick.t': 'Embroidery: your logo, stitched.', 'methods.stick.d': 'Polo shirts, hoodies, caps, workwear and club clothing with a stitched logo. We advise you, prepare your design and take care of the order handling.', 'methods.stick.cta': 'More about embroidery', 'methods.title': 'The right technique for your project',
+    'methods.kicker': 'Techniques', 'methods.4.t': 'Embroidery', 'methods.4.d': 'The design is stitched onto the textile with thread: high-quality, raised and durable.', 'methods.4.p1': 'Ideal for logos and lettering', 'methods.4.p2': 'For polo shirts, caps, jackets and workwear', 'methods.4.p3': 'Price and minimum quantity in your quote', 'methods.4.cta': 'More about embroidery', 'methods.title': 'The right technique for your project',
     'methods.intro': 'We give you honest advice on which process fits your motif, material and quantity.',
     'methods.1.t': 'DTF printing', 'methods.1.d': 'Direct-to-film for brilliant, detailed motifs, including gradients and fine lines.',
     'methods.1.p1': 'From single pieces to large orders', 'methods.1.p2': 'Detailed, full-colour motifs', 'methods.1.p3': 'Suitable for almost all textiles',
