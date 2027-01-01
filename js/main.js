@@ -35,12 +35,12 @@
      2. i18n
      ------------------------------------------------------------------------ */
   const EN = {
-    'skip': 'Skip to content', 'nav.services': 'Products', 'nav.methods': 'Techniques', 'nav.stick': 'Embroidery',
+    'skip': 'Skip to content', 'nav.services': 'Products', 'nav.methods': 'Techniques',
     'nav.how': 'Process', 'nav.forwho': 'Who for?', 'nav.references': 'Examples',
     'nav.prices': 'Prices', 'nav.contact': 'Contact', 'nav.jobs': 'Jobs', 'cta.inquire': 'Enquire',
     'hero.title1': 'Your design.', 'hero.title2': 'Your finish.',
     'hero.usp': 'No minimum order, printing from just\u00a01\u00a0piece.',
-    'hero.lead': 'We finish textiles, promotional items and accessories by printing and embroidery, with your design or one we create for you.',
+    'hero.lead': 'We finish textiles, promotional items and accessories by ', 'hero.leadA': 'printing', 'hero.leadAnd': ' and ', 'hero.leadB': 'embroidery', 'hero.leadEnd': ', with your design or one we create for you.',
     'hero.cta1': 'Request a quote', 'hero.cta2': 'Our products',
     'fact.1': 'From one-offs to club orders', 'fact.2': 'We check your file for free', 'fact.3': 'Quote usually by the next working day', 'fact.4': 'Pick up in Trier or have it shipped',
     'services.kicker': 'Products', 'services.title1': 'Your product.', 'services.title2': 'Your finish.', 'services.cta': 'Request product',
